@@ -254,6 +254,34 @@
   animation: borderBreathing 4s ease-in-out infinite;
 }
 
+@keyframes dressFloat3d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes orbitalRingRotate {
+  0% {
+    transform: rotateX(74deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(74deg) rotateZ(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-dress-float {
+    animation: dressFloat3d 4.8s ease-in-out infinite;
+  }
+
+  .animate-orbital-ring {
+    animation: orbitalRingRotate 18s linear infinite;
+  }
+}
+
 .gold-shimmer-btn {
   background-size: 200% auto;
   transition: all 0.4s ease;

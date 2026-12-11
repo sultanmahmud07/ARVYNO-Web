@@ -62,6 +62,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -121,6 +123,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -179,6 +183,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -236,6 +242,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -294,6 +302,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T22:30:00Z",
   },
   {
@@ -350,6 +360,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T22:25:00Z",
   },
   {
@@ -403,6 +415,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T22:20:00Z",
   },
   {
@@ -421,6 +435,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/drop-shoulder/Programmer Streetwear Front and Back Mockup.png",
       "/images/products/drop-shoulder/ARVYNO Genius Streetwear Catalog.png",
       "/images/products/drop-shoulder/AV Programmer Streetwear Mockup.png",
+      "/images/banner-images/Programmer Streetwear Front and Back Mockup.png",
     ],
     colors: [
       { name: "Obsidian Black", hex: "#0a0a0a" },
@@ -455,6 +470,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Programmer Streetwear Front and Back Mockup.png",
     createdAt: "2026-09-18T22:15:00Z",
   },
   {
@@ -471,6 +488,7 @@ export const PRODUCTS: Product[] = [
     categorySlug: "drop-shoulder",
     images: [
       "/images/products/drop-shoulder/Social Introvert Streetwear Mannequins.png",
+      "/images/banner-images/Social Introvert Streetwear Mannequins.png",
     ],
     colors: [
       { name: "Vintage Charcoal", hex: "#222326" },
@@ -504,6 +522,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Social Introvert Streetwear Mannequins.png",
     createdAt: "2026-09-18T22:10:00Z",
   },
   {
@@ -521,6 +541,7 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/products/drop-shoulder/Forest Green SPEED Graphic T-Shirt Mockup.png",
       "/images/products/drop-shoulder/Lowkey Street Aesthetics Racing Tee.png",
+      "/images/banner-images/Dual View Forest Green Speed Tee.png",
     ],
     colors: [
       { name: "Forest Green", hex: "#1e3f20" },
@@ -557,6 +578,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Dual View Forest Green Speed Tee.png",
     createdAt: "2026-09-18T22:05:00Z",
   },
   {
@@ -606,6 +629,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T22:00:00Z",
   },
   {
@@ -622,6 +647,7 @@ export const PRODUCTS: Product[] = [
     categorySlug: "drop-shoulder",
     images: [
       "/images/products/drop-shoulder/Streetwear Mannequin in Cash Graphic Tee.png",
+      "/images/banner-images/Streetwear Mannequin in Cash Graphic Tee.png",
     ],
     colors: [
       { name: "Cash Black", hex: "#0f0f12" },
@@ -655,6 +681,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Streetwear Mannequin in Cash Graphic Tee.png",
     createdAt: "2026-09-18T21:55:00Z",
   },
   {
@@ -704,6 +732,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T21:50:00Z",
   },
   {
@@ -753,6 +783,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T21:45:00Z",
   },
   {
@@ -803,6 +835,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T22:35:00Z",
   },
 
@@ -865,6 +899,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-16T00:00:00Z",
   },
   {
@@ -921,6 +957,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-15T00:00:00Z",
   },
   {
@@ -978,6 +1016,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-14T00:00:00Z",
   },
   // --- REGULAR-FIT SOLID COLOR HOODIES (800 BDT) ---
@@ -1033,6 +1073,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1088,6 +1130,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1145,6 +1189,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1202,6 +1248,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
 
@@ -1266,6 +1314,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -1324,6 +1374,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -1381,6 +1433,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-16T00:00:00Z",
   },
   {
@@ -1438,6 +1492,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-15T00:00:00Z",
   },
   {
@@ -1495,6 +1551,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-14T00:00:00Z",
   },
 
@@ -1554,6 +1612,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1573,6 +1633,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/hoodies/custome-design/Black Hoodie Spider Graphic Mockup.png",
       "/images/products/hoodies/custome-design/Marvel Spider-Man Hoodie Showcase.png",
       "/images/products/hoodies/black-hoodie.png",
+      "/images/banner-images/Marvel Spider-Man Hoodie Showcase.png",
     ],
     colors: [
       { name: "Spider Black / Red Web", hex: "#111113" },
@@ -1613,6 +1674,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Marvel Spider-Man Hoodie Showcase.png",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1668,6 +1731,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1720,6 +1785,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1737,6 +1804,7 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/products/hoodies/custome-design/Eren Jaeger Anime Hoodie Mockup.png",
       "/images/products/hoodies/black-hoodie.png",
+      "/images/banner-images/Eren Jaeger Anime Hoodie Mockup.png",
     ],
     colors: [
       { name: "Charcoal Black", hex: "#141416" },
@@ -1772,6 +1840,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Eren Jaeger Anime Hoodie Mockup.png",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1789,6 +1859,7 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/products/hoodies/custome-design/Money Flame Hoodie Mockup.png",
       "/images/products/hoodies/black-hoodie.png",
+      "/images/banner-images/Money Flame Hoodie Mockup.png",
     ],
     colors: [
       { name: "Flame Black", hex: "#0e0e10" },
@@ -1824,6 +1895,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Money Flame Hoodie Mockup.png",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1874,6 +1947,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1925,6 +2000,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -1942,6 +2019,7 @@ export const PRODUCTS: Product[] = [
     images: [
       "/images/products/hoodies/custome-design/Stonehead Burgundy Hoodie Showcase.png",
       "/images/products/hoodies/maroon-hoodie.png",
+      "/images/banner-images/Stonehead Burgundy Hoodie Showcase.png",
     ],
     colors: [
       { name: "Burgundy Maroon", hex: "#5d1d2b" },
@@ -1976,6 +2054,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Stonehead Burgundy Hoodie Showcase.png",
     createdAt: "2026-09-18T00:00:00Z",
   },
   {
@@ -2027,7 +2107,219 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-18T00:00:00Z",
+  },
+
+  {
+    id: "arv-hd-010",
+    slug: "custom-graphic-hoodie-white-spider",
+    name: "Custom Graphic Hoodie — White Spider Edition",
+    subtitle: "350+ GSM Cotton Fleece | Red & Black Spider Emblem",
+    description:
+      "🔥 Custom Designed Graphic Hoodie (With High-Definition Print).\n\nClean off-white heavyweight 350+ GSM cotton fleece featuring a sharp chest spider-web crest and bold oversized crimson-black spider back graphic.\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
+    shortDescription: "Pure white 350+ GSM cotton fleece custom hoodie with bold red-outlined spider artwork.",
+    price: 1050,
+    compareAtPrice: 1450,
+    category: "Hoodies",
+    categorySlug: "hoodies",
+    images: [
+      "/images/banner-images/ARVYNO Spider Hoodie Mockup.png",
+      "/images/products/hoodies/white-hoodie.png",
+    ],
+    colors: [
+      { name: "Pure White", hex: "#ffffff" },
+      { name: "Obsidian Black", hex: "#0a0a0a" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 30,
+    rating: 5.0,
+    reviewCount: 22,
+    tags: [
+      "Custom Hoodie",
+      "Printed Hoodie",
+      "Spider Graphic",
+      "White Hoodie",
+      "Streetwear",
+      "350 GSM",
+    ],
+    details: [
+      "Fabric: 100% Cotton Fleece (One Side Brushed)",
+      "GSM: 350+ (Heavyweight & Cozy)",
+      "Print: High-Definition Anti-Crack Spider Web Print (Front & Back)",
+      "Fit: Relaxed Drop Shoulder Fit",
+      "Quality: Premium Finish – QC Passed (Factory Direct)",
+      "📦 Bulk orders & custom branding available",
+    ],
+    fabricCare: [
+      "Machine wash cold inside out with whites",
+      "Never iron directly over graphic print",
+      "Line dry in shade",
+    ],
+    isNew: true,
+    isTrending: true,
+    isBestSeller: false,
+    isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/ARVYNO Spider Hoodie Mockup.png",
+    createdAt: "2026-09-18T12:00:00Z",
+  },
+  {
+    id: "arv-hd-011",
+    slug: "custom-graphic-hoodie-ornamental-dimension",
+    name: "Custom Graphic Hoodie — Ornamental Dimension Edition",
+    subtitle: "350+ GSM Cotton Fleece | Crimson Tapestry Back Artwork",
+    description:
+      "🔥 Custom Designed Graphic Hoodie (With High-Definition Print).\n\nBold crimson ornamental tapestry frame paired with gothic streetwear typography on 350+ GSM heavyweight brushed black cotton fleece.\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
+    shortDescription: "Black 350+ GSM fleece custom hoodie with intricate crimson tapestry & gothic typography.",
+    price: 1050,
+    compareAtPrice: 1450,
+    category: "Hoodies",
+    categorySlug: "hoodies",
+    images: [
+      "/images/banner-images/Black Hoodie Mockup with Ornamental Back Design.png",
+      "/images/products/hoodies/black-hoodie.png",
+    ],
+    colors: [
+      { name: "Obsidian Black", hex: "#0a0a0a" },
+      { name: "Crimson Red", hex: "#9b1c1c" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 28,
+    rating: 4.9,
+    reviewCount: 19,
+    tags: [
+      "Custom Hoodie",
+      "Printed Hoodie",
+      "Ornamental",
+      "Gothic Streetwear",
+      "350 GSM",
+    ],
+    details: [
+      "Fabric: 100% Cotton Fleece (One Side Brushed)",
+      "GSM: 350+ (Heavyweight & Cozy)",
+      "Print: High-Definition Crimson Ornamental Back Print",
+      "Fit: Relaxed Drop Shoulder Fit",
+      "Quality: Premium Finish – QC Passed (Factory Direct)",
+      "📦 Bulk orders & custom branding available",
+    ],
+    fabricCare: [
+      "Machine wash cold inside out",
+      "Never iron directly over graphic print",
+      "Line dry in shade",
+    ],
+    isNew: true,
+    isTrending: true,
+    isBestSeller: false,
+    isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Black Hoodie Mockup with Ornamental Back Design.png",
+    createdAt: "2026-09-18T12:15:00Z",
+  },
+  {
+    id: "arv-hd-012",
+    slug: "custom-racing-hoodie-ferrari-scuderia",
+    name: "Custom Racing Hoodie — Ferrari Scuderia Edition",
+    subtitle: "350+ GSM Cotton Fleece | Motorsport Heritage Collection",
+    description:
+      "🔥 Custom Designed Motorsport Hoodie (With High-Definition Print).\n\nIconic motorsport aesthetics featuring Scuderia stripes, metallic-tip drawstrings, and heavyweight 350+ GSM brushed fleece for crisp winter street styling.\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
+    shortDescription: "Motorsport racing graphic hoodie crafted in 350+ GSM black cotton fleece.",
+    price: 1050,
+    compareAtPrice: 1450,
+    category: "Hoodies",
+    categorySlug: "hoodies",
+    images: [
+      "/images/banner-images/Ferrari Racing Collection Hoodie Showcase.png",
+      "/images/products/hoodies/black-hoodie.png",
+    ],
+    colors: [
+      { name: "Racing Black", hex: "#0d0d0f" },
+      { name: "Racing Red", hex: "#b91c1c" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 32,
+    rating: 5.0,
+    reviewCount: 27,
+    tags: [
+      "Custom Hoodie",
+      "Racing Hoodie",
+      "Ferrari",
+      "Motorsport",
+      "Streetwear",
+      "350 GSM",
+    ],
+    details: [
+      "Fabric: 100% Cotton Fleece (One Side Brushed)",
+      "GSM: 350+ (Heavyweight & Cozy)",
+      "Print: High-Definition Racing Crest & Stripe Print",
+      "Fit: Relaxed Drop Shoulder Fit",
+      "Quality: Premium Finish – QC Passed (Factory Direct)",
+      "📦 Bulk orders & custom branding available",
+    ],
+    fabricCare: [
+      "Machine wash cold inside out",
+      "Never iron directly over graphic print",
+      "Line dry in shade",
+    ],
+    isNew: true,
+    isTrending: true,
+    isBestSeller: false,
+    isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Ferrari Racing Collection Hoodie Showcase.png",
+    createdAt: "2026-09-18T12:30:00Z",
+  },
+  {
+    id: "arv-hd-013",
+    slug: "custom-graphic-hoodie-spiderman-multiverse",
+    name: "Custom Graphic Hoodie — Spider-Man Multiverse Edition",
+    subtitle: "350+ GSM Cotton Fleece | Red & Blue Poster Back Print",
+    description:
+      "🔥 Custom Designed Graphic Hoodie (With High-Definition Print).\n\nFeaturing a bold minimalist white spider chest mark and vibrant Red & Blue Spider-Man poster artwork across the back of our 350+ GSM cotton fleece hoodie.\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
+    shortDescription: "Vibrant Red & Blue Spider-Man poster back-print hoodie on 350+ GSM black cotton fleece.",
+    price: 1050,
+    compareAtPrice: 1450,
+    category: "Hoodies",
+    categorySlug: "hoodies",
+    images: [
+      "/images/banner-images/Spider-Man Hoodie Showcase in Red and Blue.png",
+      "/images/products/hoodies/black-hoodie.png",
+    ],
+    colors: [
+      { name: "Obsidian Black", hex: "#0a0a0a" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    stock: 26,
+    rating: 4.9,
+    reviewCount: 24,
+    tags: [
+      "Custom Hoodie",
+      "Spider-Man",
+      "Comic Graphic",
+      "Streetwear",
+      "350 GSM",
+    ],
+    details: [
+      "Fabric: 100% Cotton Fleece (One Side Brushed)",
+      "GSM: 350+ (Heavyweight & Cozy)",
+      "Print: Full-Color Anti-Crack Poster Back Print",
+      "Fit: Relaxed Drop Shoulder Fit",
+      "Quality: Premium Finish – QC Passed (Factory Direct)",
+      "📦 Bulk orders & custom branding available",
+    ],
+    fabricCare: [
+      "Machine wash cold inside out",
+      "Never iron directly over graphic print",
+      "Line dry in shade",
+    ],
+    isNew: true,
+    isTrending: true,
+    isBestSeller: false,
+    isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/Spider-Man Hoodie Showcase in Red and Blue.png",
+    createdAt: "2026-09-18T12:45:00Z",
   },
 
   // --- ARVYNO PREMIUM BAGGY PANT COLLECTION (650 BDT) ---
@@ -2048,6 +2340,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/buggy/buggy-pant-and-feature-banner.png",
       "/images/products/buggy/buggy-pant.png",
       "/images/products/buggy/buggy-solid-biscate.jpg",
+      "/images/banner-images/buggy-solid-black.png",
     ],
     colors: [
       { name: "Obsidian Black", hex: "#0a0a0a" },
@@ -2089,6 +2382,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/buggy-solid-black.png",
     createdAt: "2026-09-17T00:00:00Z",
   },
   {
@@ -2108,6 +2403,7 @@ export const PRODUCTS: Product[] = [
       "/images/products/buggy/buggy-pant-and-feature-banner.png",
       "/images/products/buggy/buggy-pant.png",
       "/images/products/buggy/buggy-solid-black.jpg",
+      "/images/banner-images/buggy-solid-biscate.png",
     ],
     colors: [
       { name: "Biscuit Beige", hex: "#d8c3a5" },
@@ -2148,6 +2444,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: true,
+    banner_feature: "/images/banner-images/buggy-solid-biscate.png",
     createdAt: "2026-09-16T00:00:00Z",
   },
   {
@@ -2206,6 +2504,8 @@ export const PRODUCTS: Product[] = [
     isTrending: false,
     isBestSeller: false,
     isFeatured: false,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-15T00:00:00Z",
   },
   {
@@ -2263,6 +2563,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: true,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-14T00:00:00Z",
   },
   {
@@ -2321,6 +2623,8 @@ export const PRODUCTS: Product[] = [
     isTrending: true,
     isBestSeller: false,
     isFeatured: true,
+    is_banner: false,
+    banner_feature: "",
     createdAt: "2026-09-13T00:00:00Z",
   },
 ];

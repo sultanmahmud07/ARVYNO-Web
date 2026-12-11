@@ -53,7 +53,7 @@ const COLLECTION_ITEMS: DropdownCategory[] = [
     tagline: "350+ GSM fleece & drop-shoulder fits",
     badge: "Winter Capsule",
     price: "From ৳800",
-    itemCount: "19 Designs",
+    itemCount: "23 Designs",
     icon: <Flame className="w-3.5 h-3.5 text-[#c9a227]" />,
   },
   {

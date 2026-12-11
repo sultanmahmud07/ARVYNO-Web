@@ -81,7 +81,7 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover object-center transition-all duration-700 ease-out ${isHovered && secondaryImage !== primaryImage
+            className={`${primaryImage.includes("/banner-images/") ? "object-contain p-2.5" : "object-cover"} object-center transition-all duration-700 ease-out ${isHovered && secondaryImage !== primaryImage
                 ? "opacity-0 scale-105"
                 : "opacity-100 scale-100"
               }`}
@@ -95,7 +95,7 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
               alt={`${product.name} alternate view`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className={`object-cover object-center transition-all duration-700 ease-out absolute inset-0 ${isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              className={`${secondaryImage.includes("/banner-images/") ? "object-contain p-2.5" : "object-cover"} object-center transition-all duration-700 ease-out absolute inset-0 ${isHovered ? "opacity-100 scale-105" : "opacity-0 scale-100"
                 }`}
             />
           )}

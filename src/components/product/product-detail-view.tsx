@@ -203,7 +203,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                       alt={`${product.name} thumbnail ${idx + 1}`}
                       fill
                       sizes="80px"
-                      className="object-cover"
+                      className={img.includes("/banner-images/") ? "object-contain p-1" : "object-cover"}
                     />
                   </button>
                 ))}
@@ -226,7 +226,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover object-center transition-transform duration-200 ease-out"
+                className={`${currentImage.includes("/banner-images/") ? "object-contain p-4" : "object-cover"} object-center transition-transform duration-200 ease-out`}
                 style={{
                   transformOrigin: isHovered ? `${zoomPos.x}% ${zoomPos.y}%` : "center center",
                   transform: isHovered ? "scale(2.2)" : "scale(1)",

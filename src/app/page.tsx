@@ -1,5 +1,7 @@
-import { getTrendingProducts, getNewArrivals, getBestSellers } from "@/lib/services/product-service";
-import { HeroSection } from "@/components/home/hero-section";
+import { getTrendingProducts, getNewArrivals, getBestSellers, mixWithHoodiesPriority, compareLastAddedFirst } from "@/lib/services/product-service";
+import { PRODUCTS } from "@/data/products";
+// import { HeroSection } from "@/components/home/hero-section";
+import { DressShowcaseBanner } from "@/components/home/dress-showcase-banner";
 import { FeaturedCategories } from "@/components/home/featured-categories";
 import { BrandStatement } from "@/components/home/brand-statement";
 import { PromoBanner } from "@/components/home/promo-banner";
@@ -17,13 +19,21 @@ export default async function HomePage() {
     getBestSellers(8),
   ]);
 
+  const bannerCandidates = PRODUCTS.filter(
+    (p) => p.is_banner && Boolean(p.banner_feature)
+  ).sort(compareLastAddedFirst);
+  const showcaseDresses = mixWithHoodiesPriority(bannerCandidates);
+
   return (
     <>
       <OrganizationJsonLd />
       <WebSiteJsonLd />
 
-      {/* 1. Dynamic Sliding Luxury Banner (Continuous Auto-Play) */}
-      <HeroSection />
+      {/* 1. Dynamic Sliding Luxury Banner (Commented as requested) */}
+      {/* <HeroSection /> */}
+
+      {/* 1. 3D Looping Interactive Dress Showcase Banner (Swipe / Drag to Spin) */}
+      <DressShowcaseBanner dresses={showcaseDresses} />
 
       {/* 2. Interactive Curated Tabbed Slider (Continuous Auto-Play on md+) */}
       <ScrollReveal direction="up" duration={700}>

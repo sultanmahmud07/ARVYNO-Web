@@ -30,6 +30,8 @@ export interface Product {
   isTrending?: boolean;
   isBestSeller?: boolean;
   isFeatured?: boolean;
+  is_banner?: boolean;
+  banner_feature?: string;
   createdAt: string;
 }
 
