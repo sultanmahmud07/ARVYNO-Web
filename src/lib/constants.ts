@@ -15,8 +15,10 @@ export const BRAND = {
     phoneRaw: "+8801327357894",
     whatsapp: "01886-957897",
     whatsappDisplay: "01886-957897",
+    whatsappRaw: "8801886957897",
     whatsappLink: "https://wa.me/8801886957897",
     email: "info@arvynobd.com",
+    adminEmail: "arvyno365@gmail.com",
     address: "House-50, Block-F, Road-2, Eastern Housing, Pallabi, Dhaka 1216, Bangladesh",
     addressShort: "House-50, Block-F, Road-2, Eastern Housing, Pallabi, Dhaka 1216",
     supportHours: "10:00 AM – 10:00 PM (Daily)",
@@ -36,9 +38,9 @@ export const BRAND = {
 };
 
 export const DELIVERY_CONFIG = {
-  insideDhaka: 80,
-  outsideDhaka: 150,
-  freeDeliveryThreshold: 3000,
+  insideDhaka: 70,
+  outsideDhaka: 120,
+  freeDeliveryThreshold: 2000,
   estimatedDhaka: "24 – 48 Hours",
   estimatedOutsideDhaka: "3 – 5 Business Days",
 };
@@ -88,4 +90,4 @@ export const FOOTER_LINKS = {
   ],
 };
 
-export const ANNOUNCEMENT_MESSAGE = "FREE EXPRESS DELIVERY ON ORDERS OVER ৳3,000 | CASH ON DELIVERY AVAILABLE NATIONWIDE";
+export const ANNOUNCEMENT_MESSAGE = "FREE EXPRESS DELIVERY ON ORDERS OF ৳2,000+ | CASH ON DELIVERY AVAILABLE NATIONWIDE";

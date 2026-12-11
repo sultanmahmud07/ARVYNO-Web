@@ -581,15 +581,15 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 <div className="p-2.5 sm:p-3.5 pt-0 text-[11px] sm:text-xs text-[#a0a0a0] space-y-1.5 border-t border-[#1f1f1f]">
                   <div className="pt-1.5 space-y-0.5">
                     <p className="text-[#f8f8f6] font-medium">Inside Dhaka Delivery:</p>
-                    <p>৳80 standard delivery within 24 – 48 Hours.</p>
+                    <p>৳70 standard delivery within 24 – 48 Hours.</p>
                   </div>
                   <div className="space-y-0.5">
                     <p className="text-[#f8f8f6] font-medium">Outside Dhaka Delivery:</p>
-                    <p>৳150 delivery across all Bangladesh districts within 3 – 5 business days.</p>
+                    <p>৳120 delivery across all Bangladesh districts within 3 – 5 business days.</p>
                   </div>
                   <div className="space-y-0.5">
                     <p className="text-[#e5c76b] font-medium">Free Shipping Privilege:</p>
-                    <p>All orders over ৳3,000 qualify for free express nationwide delivery.</p>
+                    <p>All orders of ৳2,000 or more qualify for free express nationwide delivery.</p>
                   </div>
                 </div>
               )}
@@ -1014,13 +1014,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                   <div className="p-5 rounded-xl bg-[#121212] border border-[#242424] space-y-2">
                     <Truck className="w-5 h-5 text-[#c9a227]" />
                     <h4 className="font-serif text-sm font-bold text-[#f8f8f6]">Inside Dhaka</h4>
-                    <p className="text-xs text-[#a0a0a0]">৳80 Express Delivery within 24 to 48 hours.</p>
+                    <p className="text-xs text-[#a0a0a0]">৳70 Express Delivery within 24 to 48 hours.</p>
                   </div>
 
                   <div className="p-5 rounded-xl bg-[#121212] border border-[#242424] space-y-2">
                     <ShieldCheck className="w-5 h-5 text-[#c9a227]" />
                     <h4 className="font-serif text-sm font-bold text-[#f8f8f6]">Outside Dhaka</h4>
-                    <p className="text-xs text-[#a0a0a0]">৳150 Delivery across all 64 districts within 3 to 5 days.</p>
+                    <p className="text-xs text-[#a0a0a0]">৳120 Delivery across all 64 districts within 3 to 5 days.</p>
                   </div>
 
                   <div className="p-5 rounded-xl bg-[#121212] border border-[#242424] space-y-2">

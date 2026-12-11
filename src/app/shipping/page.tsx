@@ -36,8 +36,8 @@ export default function ShippingPage() {
                 Complimentary Shipping Privilege
               </h3>
               <p className="text-xs text-[#a0a0a0]">
-                Enjoy Free Express Delivery anywhere in Bangladesh on orders over
-                ৳{DELIVERY_CONFIG.freeDeliveryThreshold}.
+                Enjoy Free Express Delivery anywhere in Bangladesh on orders of
+                ৳{DELIVERY_CONFIG.freeDeliveryThreshold.toLocaleString("en-US")}+.
               </p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function ShippingPage() {
             <div className="p-5 rounded-xl bg-[#141414] border border-[#282828] space-y-2">
               <div className="flex justify-between items-center">
                 <h3 className="text-sm font-bold text-white">Inside Dhaka City</h3>
-                <span className="text-xs font-bold text-[#e5c76b]">৳80</span>
+                <span className="text-xs font-bold text-[#e5c76b]">৳{DELIVERY_CONFIG.insideDhaka}</span>
               </div>
               <p className="text-xs text-[#888888] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#c9a227]" />
@@ -67,7 +67,7 @@ export default function ShippingPage() {
             <div className="p-5 rounded-xl bg-[#141414] border border-[#282828] space-y-2">
               <div className="flex justify-between items-center">
                 <h3 className="text-sm font-bold text-white">Outside Dhaka (All BD)</h3>
-                <span className="text-xs font-bold text-[#e5c76b]">৳150</span>
+                <span className="text-xs font-bold text-[#e5c76b]">৳{DELIVERY_CONFIG.outsideDhaka}</span>
               </div>
               <p className="text-xs text-[#888888] flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#c9a227]" />

@@ -1,10 +1,22 @@
 import { Order, CustomerInfo } from "@/types/order";
 import { CartItem } from "@/types/cart";
-import { DELIVERY_CONFIG } from "@/lib/constants";
-import { generateOrderId } from "@/lib/utils";
 
-// In-memory / client-storage bridge for guest orders before backend DB
+// Client-storage bridge for guest orders alongside /api/orders backend
 const ORDERS_STORAGE_KEY = "arvyno_guest_orders";
+
+function cacheOrderLocally(order: Order) {
+  if (typeof window === "undefined") return;
+  try {
+    const existing: Order[] = JSON.parse(
+      localStorage.getItem(ORDERS_STORAGE_KEY) || "[]"
+    );
+    const filtered = existing.filter((o) => o.id !== order.id);
+    filtered.unshift(order);
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(filtered));
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 export async function createOrder(
   customer: CustomerInfo,
@@ -14,52 +26,28 @@ export async function createOrder(
     throw new Error("Cannot create an order with an empty cart.");
   }
 
-  // Calculate Subtotal strictly from verified item prices
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const response = await fetch("/api/orders", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ customer, items }),
+  });
 
-  // Calculate delivery fee based on zone & free delivery threshold
-  let deliveryFee =
-    customer.zone === "inside_dhaka"
-      ? DELIVERY_CONFIG.insideDhaka
-      : DELIVERY_CONFIG.outsideDhaka;
+  const payload = (await response.json().catch(() => null)) as {
+    success?: boolean;
+    message?: string;
+    order?: Order;
+  } | null;
 
-  if (subtotal >= DELIVERY_CONFIG.freeDeliveryThreshold) {
-    deliveryFee = 0;
+  if (!response.ok || !payload?.success || !payload.order) {
+    throw new Error(
+      payload?.message || "Failed to place your order. Please try again."
+    );
   }
 
-  const discount = 0;
-  const total = subtotal + deliveryFee - discount;
-
-  const order: Order = {
-    id: generateOrderId(),
-    customer,
-    items,
-    subtotal,
-    deliveryFee,
-    discount,
-    total,
-    paymentMethod: "cod",
-    status: "confirmed",
-    createdAt: new Date().toISOString(),
-  };
-
-  // Save to client storage if in browser
-  if (typeof window !== "undefined") {
-    try {
-      const existing = JSON.parse(
-        localStorage.getItem(ORDERS_STORAGE_KEY) || "[]"
-      );
-      existing.unshift(order);
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing));
-    } catch {
-      // ignore storage quota errors
-    }
-  }
-
-  return order;
+  cacheOrderLocally(payload.order);
+  return payload.order;
 }
 
 export async function getOrderById(orderId: string): Promise<Order | null> {
@@ -68,13 +56,27 @@ export async function getOrderById(orderId: string): Promise<Order | null> {
       const orders: Order[] = JSON.parse(
         localStorage.getItem(ORDERS_STORAGE_KEY) || "[]"
       );
-      return orders.find((o) => o.id === orderId) || null;
+      const localMatch = orders.find((o) => o.id === orderId);
+      if (localMatch) return localMatch;
     } catch {
-      return null;
+      // fall through to API lookup
     }
   }
-  return null;
+
+  try {
+    const response = await fetch(
+      `/api/orders?id=${encodeURIComponent(orderId)}`,
+      { cache: "no-store" }
+    );
+    if (!response.ok) return null;
+    const payload = (await response.json()) as {
+      success?: boolean;
+      order?: Order;
+    };
+    return payload.success && payload.order ? payload.order : null;
+  } catch {
+    return null;
+  }
 }
 
 export { formatOrderForWhatsApp, generateWhatsAppOrderUrl } from "@/lib/utils";
-

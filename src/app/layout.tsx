@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     url: "https://www.arvynobd.com",
     title: "ARVYNO — Wear Your Identity",
     description:
-      "Premium essentials and luxury apparel designed for those who dress with purpose. Free delivery nationwide over ৳3,000.",
+      "Premium essentials and luxury apparel designed for those who dress with purpose. Free delivery nationwide on orders of ৳2,000+.",
     siteName: "ARVYNO",
     images: [
       {

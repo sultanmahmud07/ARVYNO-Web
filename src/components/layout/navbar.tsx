@@ -72,7 +72,7 @@ const COLLECTION_ITEMS: DropdownCategory[] = [
     image: "/images/products/buggy/buggy-solid-black.jpg",
     tagline: "Premium interlock fabric & metal tips",
     badge: "Trending",
-    price: "৳720",
+    price: "৳650",
     itemCount: "5 Designs",
     icon: <Sparkles className="w-3.5 h-3.5 text-[#c9a227]" />,
   },

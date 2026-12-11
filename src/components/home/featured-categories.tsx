@@ -209,7 +209,7 @@ export function FeaturedCategories() {
                       {catBaggy.name}
                     </h4>
                     <p className="text-xs text-[#a0a0a0] line-clamp-1 font-light">
-                      From {catBaggy.startingPrice ? formatPrice(catBaggy.startingPrice) : "৳720"} • Interlock Fabric & Metal Tips
+                      From {catBaggy.startingPrice ? formatPrice(catBaggy.startingPrice) : "৳650"} • Interlock Fabric & Metal Tips
                     </p>
                     <div className="pt-2 flex items-center justify-between text-xs text-[#e5c76b] font-semibold uppercase tracking-wider group-hover:text-white transition-colors">
                       <span>Explore Baggy Pants</span>

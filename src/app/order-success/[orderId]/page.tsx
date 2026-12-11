@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import { getOrderById } from "@/lib/services/order-service";
 import { Order } from "@/types/order";
-import { formatPrice, generateWhatsAppOrderUrl } from "@/lib/utils";
+import { formatPrice, formatCustomerLocation, generateWhatsAppOrderUrl } from "@/lib/utils";
 import { DELIVERY_CONFIG, BRAND } from "@/lib/constants";
 import * as fbq from "@/lib/fpixel";
 import { gtmEcommerceEvent } from "@/lib/gtm";
@@ -173,8 +173,8 @@ export default function OrderSuccessPage() {
                 </p>
               )}
               <p className="text-neutral-800 leading-snug">
-                <span className="font-semibold">Address:</span> {order.customer.address}, {order.customer.city}
-                {order.customer.postalCode ? ` - ${order.customer.postalCode}` : ""}
+                <span className="font-semibold">Address:</span>{" "}
+                {formatCustomerLocation(order.customer)}
               </p>
             </div>
 
@@ -357,21 +357,31 @@ export default function OrderSuccessPage() {
                 <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0d2215] via-[#09180e] to-[#0d2215] border border-[#25D366]/40 shadow-2xl shadow-[#25D366]/15 space-y-3.5 text-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#25D366]/15 border border-[#25D366]/30 text-[11px] font-bold text-[#4ade80] uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-[#25D366] animate-ping" />
-                    <span>Instant WhatsApp Confirmation</span>
+                    <span>
+                      {order.notifications?.whatsapp?.sent
+                        ? "Order Sent to Official WhatsApp"
+                        : "Instant WhatsApp Confirmation"}
+                    </span>
                   </div>
 
                   <p className="text-xs text-[#d1d5db] leading-relaxed">
-                    Send your order details directly to our official WhatsApp (<span className="text-white font-semibold">{BRAND.contact.whatsappDisplay}</span>) for priority dispatch and color selection.
+                    {order.notifications?.whatsapp?.sent
+                      ? `Your order details have been automatically dispatched to our official WhatsApp (${BRAND.contact.whatsappDisplay}). Feel free to message us directly for color selection or changes.`
+                      : `Send your order details directly to our official WhatsApp (${BRAND.contact.whatsappDisplay}) for priority dispatch and color selection.`}
                   </p>
 
                   <a
-                    href={generateWhatsAppOrderUrl(order, BRAND.contact.whatsapp)}
+                    href={generateWhatsAppOrderUrl(order, BRAND.contact.whatsappRaw)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-[#25D366] via-[#22c55e] to-[#16a34a] hover:brightness-110 active:scale-[0.98] text-black font-extrabold text-xs uppercase tracking-[0.15em] rounded-xl shadow-lg shadow-[#25D366]/30 transition-all flex items-center justify-center gap-2.5 mx-auto cursor-pointer"
                   >
                     <MessageCircle className="w-4 h-4 fill-black" />
-                    <span>Send Order to WhatsApp ({BRAND.contact.whatsappDisplay})</span>
+                    <span>
+                      {order.notifications?.whatsapp?.sent
+                        ? `Chat on WhatsApp (${BRAND.contact.whatsappDisplay})`
+                        : `Send Order to WhatsApp (${BRAND.contact.whatsappDisplay})`}
+                    </span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -401,8 +411,7 @@ export default function OrderSuccessPage() {
                     </p>
                     {order.customer.email && <p>{order.customer.email}</p>}
                     <p className="text-[#888888] pt-1">
-                      {order.customer.address}, {order.customer.city}{" "}
-                      {order.customer.postalCode ? `- ${order.customer.postalCode}` : ""}
+                      {formatCustomerLocation(order.customer)}
                     </p>
                     {order.customer.deliveryNote && (
                       <p className="text-[11px] text-[#e5c76b] italic pt-1">
@@ -533,7 +542,7 @@ export default function OrderSuccessPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             {order && (
               <a
-                href={generateWhatsAppOrderUrl(order, BRAND.contact.whatsapp)}
+                href={generateWhatsAppOrderUrl(order, BRAND.contact.whatsappRaw)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-7 py-4 bg-[#25D366] hover:bg-[#22c55e] text-black font-bold text-xs uppercase tracking-[0.15em] rounded-xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#25D366]/20 cursor-pointer"

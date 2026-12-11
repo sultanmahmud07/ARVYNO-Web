@@ -2030,7 +2030,7 @@ export const PRODUCTS: Product[] = [
     createdAt: "2026-09-18T00:00:00Z",
   },
 
-  // --- ARVYNO PREMIUM BAGGY PANT COLLECTION (720 BDT) ---
+  // --- ARVYNO PREMIUM BAGGY PANT COLLECTION (650 BDT) ---
   {
     id: "arv-bg-001",
     slug: "arvyno-premium-baggy-pant-obsidian-black",
@@ -2039,7 +2039,7 @@ export const PRODUCTS: Product[] = [
     description:
       "🔥 PREMIUM BAGGY PANT COLLECTION 🔥\n\nUpgrade your everyday streetwear with the ARVYNO Premium Baggy Pant. Engineered with ultra-comfortable premium interlock fabric designed specifically for Bangladesh weather. Features durable export-quality swing and stitching, stylish metal tips drawstring, and a relaxed wide-leg silhouette that pairs effortlessly with our oversized drop shoulder tees and hoodies.\n\n✅ Premium Interlock Fabric\n✅ 100% QC Checked Product\n✅ Export Quality Swing & Stitching\n✅ Metal Tips Drawstring for Premium Look\n✅ Bangladesh Weather Friendly\n✅ Comfortable & Trendy Fit\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
     shortDescription: "Premium interlock fabric baggy pants in obsidian black with metal-tipped drawstrings and export-grade stitching.",
-    price: 520,
+    price: 650,
     compareAtPrice: 850,
     category: "Baggy Pants",
     categorySlug: "baggy-pants",
@@ -2099,7 +2099,7 @@ export const PRODUCTS: Product[] = [
     description:
       "🔥 PREMIUM BAGGY PANT COLLECTION 🔥\n\nElevate your minimalist fits with the ARVYNO Premium Baggy Pant in earthy Biscuit Beige. Crafted from breathable, heavyweight interlock fabric with metal-tipped drawstrings and export-standard construction for enduring comfort.\n\n✅ Premium Interlock Fabric\n✅ 100% QC Checked Product\n✅ Export Quality Swing & Stitching\n✅ Metal Tips Drawstring for Premium Look\n✅ Bangladesh Weather Friendly\n✅ Comfortable & Trendy Fit\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
     shortDescription: "Biscuit beige interlock fabric baggy pants featuring metal-tipped drawstrings and export quality construction.",
-    price: 520,
+    price: 650,
     compareAtPrice: 850,
     category: "Baggy Pants",
     categorySlug: "baggy-pants",
@@ -2158,7 +2158,7 @@ export const PRODUCTS: Product[] = [
     description:
       "🔥 PREMIUM BAGGY PANT COLLECTION 🔥\n\nA crisp, pristine addition to your urban wardrobe. The ARVYNO Pure White Baggy Pant delivers high-density interlock softness with anti-sheer fabric density and luxury metal drawstring hardware.\n\n✅ Premium Interlock Fabric\n✅ 100% QC Checked Product\n✅ Export Quality Swing & Stitching\n✅ Metal Tips Drawstring for Premium Look\n✅ Bangladesh Weather Friendly\n✅ Comfortable & Trendy Fit\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
     shortDescription: "Clean pure white interlock baggy pants with metal-tipped drawstrings and relaxed drape.",
-    price: 520,
+    price: 650,
     compareAtPrice: 850,
     category: "Baggy Pants",
     categorySlug: "baggy-pants",
@@ -2216,7 +2216,7 @@ export const PRODUCTS: Product[] = [
     description:
       "🔥 PREMIUM BAGGY PANT COLLECTION 🔥\n\nMake an unmistakable statement with the ARVYNO 'Silent Power' Edition Baggy Pant. Features signature graphic artwork paired with our benchmark interlock fabric and custom metal hardware.\n\n✅ Premium Interlock Fabric\n✅ 100% QC Checked Product\n✅ Export Quality Swing & Stitching\n✅ Metal Tips Drawstring for Premium Look\n✅ Bangladesh Weather Friendly\n✅ Comfortable & Trendy Fit\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
     shortDescription: "Signature 'Silent Power' graphic baggy pants crafted in heavyweight interlock fabric with metal-tipped drawstrings.",
-    price: 720,
+    price: 650,
     compareAtPrice: 1050,
     category: "Baggy Pants",
     categorySlug: "baggy-pants",
@@ -2273,7 +2273,7 @@ export const PRODUCTS: Product[] = [
     description:
       "🔥 PREMIUM BAGGY PANT COLLECTION 🔥\n\nThe quintessential streetwear bottomwear. Built for versatile day-to-night layering with all-season interlock knit, metal aglet drawstrings, and reinforced seam construction.\n\n✅ Premium Interlock Fabric\n✅ 100% QC Checked Product\n✅ Export Quality Swing & Stitching\n✅ Metal Tips Drawstring for Premium Look\n✅ Bangladesh Weather Friendly\n✅ Comfortable & Trendy Fit\n\nNote: After submitting your order from our website then our representative will call you for final order confirmation, then tell us which color would you like to get.",
     shortDescription: "Signature relaxed baggy pants featuring premium interlock knit, metal drawstring tips, and export-quality stitching.",
-    price: 720,
+    price: 650,
     compareAtPrice: 1050,
     category: "Baggy Pants",
     categorySlug: "baggy-pants",

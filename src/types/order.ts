@@ -17,10 +17,26 @@ export interface CustomerInfo {
   phone: string;
   email?: string;
   address: string;
+  division?: string;
   city: string;
+  upazila?: string;
+  union?: string;
   zone: DeliveryZone;
   postalCode?: string;
   deliveryNote?: string;
+}
+
+export interface OrderNotifications {
+  email?: {
+    adminSent: boolean;
+    customerSent: boolean;
+    error?: string;
+  };
+  whatsapp?: {
+    sent: boolean;
+    provider?: string;
+    error?: string;
+  };
 }
 
 export interface Order {
@@ -34,4 +50,5 @@ export interface Order {
   paymentMethod: PaymentMethod;
   status: OrderStatus;
   createdAt: string;
+  notifications?: OrderNotifications;
 }

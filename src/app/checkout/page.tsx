@@ -6,6 +6,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/hooks/use-cart";
 import { createOrder } from "@/lib/services/order-service";
+import {
+  GeoDivision,
+  GeoDistrict,
+  GeoUpazila,
+  GeoUnion,
+  FALLBACK_DIVISIONS,
+  getDivisions,
+  getDistrictsByDivision,
+  getUpazilasByDistrict,
+  getUnionsByUpazila,
+} from "@/lib/services/geo-service";
 import { CustomerInfo, DeliveryZone } from "@/types/order";
 import { DELIVERY_CONFIG } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
@@ -21,25 +32,12 @@ import {
   ShoppingBag,
   AlertCircle,
   Building,
+  MapPin,
+  Loader2,
 } from "lucide-react";
 
-const BD_DISTRICTS = [
-  "Dhaka",
-  "Chattogram",
-  "Sylhet",
-  "Rajshahi",
-  "Khulna",
-  "Barishal",
-  "Rangpur",
-  "Mymensingh",
-  "Gazipur",
-  "Narayanganj",
-  "Cumilla",
-  "Bogura",
-  "Cox's Bazar",
-  "Jessore",
-  "Tangail",
-];
+const DHAKA_METRO_OPTION_ID = "__dhaka_metro__";
+const DHAKA_METRO_LABEL = "Dhaka City / Metro Area";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -51,21 +49,165 @@ export default function CheckoutPage() {
     phone: string;
     email: string;
     address: string;
+    division: string;
     city: string;
-    postalCode: string;
+    upazila: string;
+    union: string;
     deliveryNote: string;
   }>({
     fullName: "",
     phone: "",
     email: "",
     address: "",
+    division: "Dhaka",
     city: "Dhaka",
-    postalCode: "",
+    upazila: "",
+    union: "",
     deliveryNote: "",
   });
 
+  // Bangladesh Geo API state (https://bdapis.pro.bd/geo/v2.0)
+  const [divisions, setDivisions] = useState<GeoDivision[]>([]);
+  const [districts, setDistricts] = useState<GeoDistrict[]>([]);
+  const [upazilas, setUpazilas] = useState<GeoUpazila[]>([]);
+  const [unions, setUnions] = useState<GeoUnion[]>([]);
+
+  const [selectedDivisionId, setSelectedDivisionId] = useState<string>("");
+  const [selectedDistrictId, setSelectedDistrictId] = useState<string>("");
+  const [selectedUpazilaId, setSelectedUpazilaId] = useState<string>("");
+  const [selectedUnionId, setSelectedUnionId] = useState<string>("");
+
+  const [loadingDivisions, setLoadingDivisions] = useState<boolean>(true);
+  const [loadingDistricts, setLoadingDistricts] = useState<boolean>(false);
+  const [loadingUpazilas, setLoadingUpazilas] = useState<boolean>(false);
+  const [loadingUnions, setLoadingUnions] = useState<boolean>(false);
+  const [geoFallbackMode, setGeoFallbackMode] = useState<boolean>(false);
+
+  const pendingAutoSelectDhakaDistrict = useRef<boolean>(true);
+
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // 1. Load all Bangladesh Divisions from bdapis.pro.bd on mount
+  useEffect(() => {
+    let active = true;
+    async function loadDivisions() {
+      setLoadingDivisions(true);
+      try {
+        const list = await getDivisions();
+        if (!active) return;
+        const resolved = list.length > 0 ? list : FALLBACK_DIVISIONS;
+        setDivisions(resolved);
+        setGeoFallbackMode(false);
+
+        const dhakaDiv = resolved.find(
+          (d) => d.name.toLowerCase() === "dhaka"
+        );
+        if (dhakaDiv) {
+          setSelectedDivisionId(dhakaDiv.id);
+          setFormData((prev) => ({ ...prev, division: dhakaDiv.name }));
+        }
+      } catch {
+        if (!active) return;
+        setDivisions(FALLBACK_DIVISIONS);
+        setGeoFallbackMode(true);
+      } finally {
+        if (active) setLoadingDivisions(false);
+      }
+    }
+    loadDivisions();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // 2. Load Districts whenever Division changes
+  useEffect(() => {
+    if (!selectedDivisionId) return;
+
+    let active = true;
+    async function loadDistricts() {
+      setLoadingDistricts(true);
+      try {
+        const list = await getDistrictsByDivision(selectedDivisionId);
+        if (!active) return;
+        setDistricts(list);
+        setGeoFallbackMode(false);
+
+        if (pendingAutoSelectDhakaDistrict.current) {
+          pendingAutoSelectDhakaDistrict.current = false;
+          const dhakaDist = list.find(
+            (dist) => dist.name.toLowerCase() === "dhaka"
+          );
+          if (dhakaDist) {
+            setSelectedDistrictId(dhakaDist.id);
+            setFormData((prev) => ({ ...prev, city: dhakaDist.name }));
+            setZone("inside_dhaka");
+          }
+        }
+      } catch {
+        if (!active) return;
+        setDistricts([]);
+        setGeoFallbackMode(true);
+      } finally {
+        if (active) setLoadingDistricts(false);
+      }
+    }
+    loadDistricts();
+    return () => {
+      active = false;
+    };
+  }, [selectedDivisionId]);
+
+  // 3. Load Upazilas whenever District changes
+  useEffect(() => {
+    if (!selectedDistrictId) return;
+
+    let active = true;
+    async function loadUpazilas() {
+      setLoadingUpazilas(true);
+      try {
+        const list = await getUpazilasByDistrict(selectedDistrictId);
+        if (!active) return;
+        setUpazilas(list);
+      } catch {
+        if (!active) return;
+        setUpazilas([]);
+      } finally {
+        if (active) setLoadingUpazilas(false);
+      }
+    }
+    loadUpazilas();
+    return () => {
+      active = false;
+    };
+  }, [selectedDistrictId]);
+
+  // 4. Load Unions whenever Upazila changes
+  useEffect(() => {
+    if (!selectedUpazilaId || selectedUpazilaId === DHAKA_METRO_OPTION_ID) {
+      return;
+    }
+
+    let active = true;
+    async function loadUnions() {
+      setLoadingUnions(true);
+      try {
+        const list = await getUnionsByUpazila(selectedUpazilaId);
+        if (!active) return;
+        setUnions(list);
+      } catch {
+        if (!active) return;
+        setUnions([]);
+      } finally {
+        if (active) setLoadingUnions(false);
+      }
+    }
+    loadUnions();
+    return () => {
+      active = false;
+    };
+  }, [selectedUpazilaId]);
 
   // Recalculate delivery fee dynamically based on selected zone & free delivery threshold
   const isFreeDelivery = summary.subtotal >= DELIVERY_CONFIG.freeDeliveryThreshold;
@@ -117,9 +259,154 @@ export default function CheckoutPage() {
 
   const handleZoneChange = (newZone: DeliveryZone) => {
     setZone(newZone);
-    if (newZone === "inside_dhaka" && formData.city !== "Dhaka") {
-      setFormData((prev) => ({ ...prev, city: "Dhaka" }));
+    if (newZone === "inside_dhaka") {
+      const dhakaDiv = divisions.find(
+        (d) => d.name.toLowerCase() === "dhaka"
+      );
+      if (dhakaDiv) {
+        if (selectedDivisionId === dhakaDiv.id) {
+          const dhakaDist = districts.find(
+            (dist) => dist.name.toLowerCase() === "dhaka"
+          );
+          if (dhakaDist && selectedDistrictId !== dhakaDist.id) {
+            setSelectedDistrictId(dhakaDist.id);
+            setSelectedUpazilaId("");
+            setSelectedUnionId("");
+            setUnions([]);
+            setFormData((prev) => ({
+              ...prev,
+              division: dhakaDiv.name,
+              city: dhakaDist.name,
+              upazila: "",
+              union: "",
+            }));
+          }
+        } else {
+          pendingAutoSelectDhakaDistrict.current = true;
+          setSelectedDivisionId(dhakaDiv.id);
+          setSelectedDistrictId("");
+          setSelectedUpazilaId("");
+          setSelectedUnionId("");
+          setUpazilas([]);
+          setUnions([]);
+          setFormData((prev) => ({
+            ...prev,
+            division: dhakaDiv.name,
+            city: "Dhaka",
+            upazila: "",
+            union: "",
+          }));
+        }
+      }
+      setErrors((prev) => ({ ...prev, division: "", city: "" }));
+    } else if (formData.city.toLowerCase() === "dhaka") {
+      setSelectedDistrictId("");
+      setSelectedUpazilaId("");
+      setSelectedUnionId("");
+      setUpazilas([]);
+      setUnions([]);
+      setFormData((prev) => ({
+        ...prev,
+        city: "",
+        upazila: "",
+        union: "",
+      }));
     }
+  };
+
+  const handleDivisionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const divId = e.target.value;
+    const divObj = divisions.find((d) => d.id === divId);
+    pendingAutoSelectDhakaDistrict.current = false;
+
+    setSelectedDivisionId(divId);
+    setSelectedDistrictId("");
+    setSelectedUpazilaId("");
+    setSelectedUnionId("");
+    setDistricts([]);
+    setUpazilas([]);
+    setUnions([]);
+
+    setFormData((prev) => ({
+      ...prev,
+      division: divObj?.name || "",
+      city: "",
+      upazila: "",
+      union: "",
+    }));
+
+    if (divObj && divObj.name.toLowerCase() !== "dhaka") {
+      setZone("outside_dhaka");
+    }
+
+    if (errors.division) {
+      setErrors((prev) => ({ ...prev, division: "" }));
+    }
+  };
+
+  const handleDistrictChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const distId = e.target.value;
+    const distObj = districts.find((d) => d.id === distId);
+
+    setSelectedDistrictId(distId);
+    setSelectedUpazilaId("");
+    setSelectedUnionId("");
+    setUpazilas([]);
+    setUnions([]);
+
+    const distName = distObj?.name || "";
+    setFormData((prev) => ({
+      ...prev,
+      city: distName,
+      upazila: "",
+      union: "",
+    }));
+
+    if (distName) {
+      setZone(
+        distName.toLowerCase() === "dhaka" ? "inside_dhaka" : "outside_dhaka"
+      );
+    }
+
+    if (errors.city) {
+      setErrors((prev) => ({ ...prev, city: "" }));
+    }
+  };
+
+  const handleUpazilaChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const upaId = e.target.value;
+    setSelectedUpazilaId(upaId);
+    setSelectedUnionId("");
+    setUnions([]);
+
+    if (upaId === DHAKA_METRO_OPTION_ID) {
+      setFormData((prev) => ({
+        ...prev,
+        upazila: DHAKA_METRO_LABEL,
+        union: "",
+      }));
+    } else {
+      const upaObj = upazilas.find((u) => u.id === upaId);
+      setFormData((prev) => ({
+        ...prev,
+        upazila: upaObj?.name || "",
+        union: "",
+      }));
+    }
+
+    if (errors.upazila) {
+      setErrors((prev) => ({ ...prev, upazila: "" }));
+    }
+  };
+
+  const handleUnionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const uniId = e.target.value;
+    const uniObj = unions.find((u) => u.id === uniId);
+    setSelectedUnionId(uniId);
+    setFormData((prev) => ({
+      ...prev,
+      union: uniObj?.name || "",
+    }));
   };
 
   const validateForm = () => {
@@ -136,12 +423,20 @@ export default function CheckoutPage() {
       newErrors.phone = "Enter a valid Bangladesh phone number (e.g. 017XXXXXXXX)";
     }
 
-    if (!formData.address.trim()) {
-      newErrors.address = "Please enter your delivery street address";
+    if (!formData.division.trim()) {
+      newErrors.division = "Please select your division";
     }
 
     if (!formData.city.trim()) {
-      newErrors.city = "Please select or enter your city/district";
+      newErrors.city = "Please select or enter your district";
+    }
+
+    if (!geoFallbackMode && upazilas.length > 0 && !formData.upazila.trim()) {
+      newErrors.upazila = "Please select your upazila / area";
+    }
+
+    if (!formData.address.trim()) {
+      newErrors.address = "Please enter your delivery street address";
     }
 
     setErrors(newErrors);
@@ -162,9 +457,11 @@ export default function CheckoutPage() {
         phone: formData.phone.trim(),
         email: formData.email.trim() || undefined,
         address: formData.address.trim(),
+        division: formData.division.trim() || undefined,
         city: formData.city.trim(),
+        upazila: formData.upazila.trim() || undefined,
+        union: formData.union.trim() || undefined,
         zone: zone,
-        postalCode: formData.postalCode.trim() || undefined,
         deliveryNote: formData.deliveryNote.trim() || undefined,
       };
 
@@ -258,7 +555,7 @@ export default function CheckoutPage() {
                         Inside Dhaka City
                       </span>
                       <span className="text-xs font-semibold text-[#e5c76b]">
-                        {isFreeDelivery ? "FREE" : "৳80"}
+                        {isFreeDelivery ? "FREE" : formatPrice(DELIVERY_CONFIG.insideDhaka)}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#888888] mt-1">
@@ -278,7 +575,7 @@ export default function CheckoutPage() {
                         Outside Dhaka (All BD)
                       </span>
                       <span className="text-xs font-semibold text-[#e5c76b]">
-                        {isFreeDelivery ? "FREE" : "৳150"}
+                        {isFreeDelivery ? "FREE" : formatPrice(DELIVERY_CONFIG.outsideDhaka)}
                       </span>
                     </div>
                     <p className="text-[11px] text-[#888888] mt-1">
@@ -354,6 +651,198 @@ export default function CheckoutPage() {
                     </div>
                   </div>
 
+                  {/* Bangladesh Location Selector (Powered by bdapis.pro.bd) */}
+                  <div className="space-y-4 pt-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#c9a227] flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5" />
+                        Bangladesh Shipping Region
+                      </span>
+                      {geoFallbackMode && (
+                        <span className="text-[10px] text-[#888888]">
+                          Manual entry mode
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Division & District */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="flex items-center justify-between text-[#cccccc] font-medium mb-1.5">
+                          <span>
+                            Division <span className="text-[#ef4444]">*</span>
+                          </span>
+                          {loadingDivisions && (
+                            <Loader2 className="w-3.5 h-3.5 text-[#c9a227] animate-spin" />
+                          )}
+                        </label>
+                        <select
+                          name="division"
+                          value={selectedDivisionId}
+                          onChange={handleDivisionChange}
+                          disabled={loadingDivisions}
+                          className={`w-full bg-[#141414] border rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] focus:outline-none focus:border-[#c9a227] disabled:opacity-60 ${
+                            errors.division ? "border-[#ef4444]" : "border-[#2b2b2b]"
+                          }`}
+                        >
+                          <option value="">
+                            {loadingDivisions ? "Loading divisions..." : "Select Division"}
+                          </option>
+                          {divisions.map((div) => (
+                            <option key={div.id} value={div.id}>
+                              {div.name} ({div.bn_name})
+                            </option>
+                          ))}
+                        </select>
+                        {errors.division && (
+                          <p className="text-[11px] text-[#ef4444] mt-1">
+                            {errors.division}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="flex items-center justify-between text-[#cccccc] font-medium mb-1.5">
+                          <span>
+                            District / Zila <span className="text-[#ef4444]">*</span>
+                          </span>
+                          {loadingDistricts && (
+                            <Loader2 className="w-3.5 h-3.5 text-[#c9a227] animate-spin" />
+                          )}
+                        </label>
+                        {geoFallbackMode && districts.length === 0 ? (
+                          <input
+                            type="text"
+                            name="city"
+                            value={formData.city}
+                            onChange={handleInputChange}
+                            placeholder="Enter district (e.g. Dhaka)"
+                            className={`w-full bg-[#141414] border rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227] ${
+                              errors.city ? "border-[#ef4444]" : "border-[#2b2b2b]"
+                            }`}
+                          />
+                        ) : (
+                          <select
+                            name="city"
+                            value={selectedDistrictId}
+                            onChange={handleDistrictChange}
+                            disabled={!selectedDivisionId || loadingDistricts}
+                            className={`w-full bg-[#141414] border rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] focus:outline-none focus:border-[#c9a227] disabled:opacity-60 ${
+                              errors.city ? "border-[#ef4444]" : "border-[#2b2b2b]"
+                            }`}
+                          >
+                            <option value="">
+                              {loadingDistricts
+                                ? "Loading districts..."
+                                : selectedDivisionId
+                                  ? "Select District"
+                                  : "Select Division first"}
+                            </option>
+                            {districts.map((dist) => (
+                              <option key={dist.id} value={dist.id}>
+                                {dist.name} ({dist.bn_name})
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                        {errors.city && (
+                          <p className="text-[11px] text-[#ef4444] mt-1">
+                            {errors.city}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Upazila / Thana & Union / Area */}
+                    {!geoFallbackMode && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="flex items-center justify-between text-[#cccccc] font-medium mb-1.5">
+                            <span>
+                              Upazila / Thana{" "}
+                              {upazilas.length > 0 && (
+                                <span className="text-[#ef4444]">*</span>
+                              )}
+                            </span>
+                            {loadingUpazilas && (
+                              <Loader2 className="w-3.5 h-3.5 text-[#c9a227] animate-spin" />
+                            )}
+                          </label>
+                          <select
+                            name="upazila"
+                            value={selectedUpazilaId}
+                            onChange={handleUpazilaChange}
+                            disabled={!selectedDistrictId || loadingUpazilas}
+                            className={`w-full bg-[#141414] border rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] focus:outline-none focus:border-[#c9a227] disabled:opacity-60 ${
+                              errors.upazila ? "border-[#ef4444]" : "border-[#2b2b2b]"
+                            }`}
+                          >
+                            <option value="">
+                              {loadingUpazilas
+                                ? "Loading upazilas..."
+                                : selectedDistrictId
+                                  ? "Select Upazila / Thana"
+                                  : "Select District first"}
+                            </option>
+                            {formData.city.toLowerCase() === "dhaka" && (
+                              <option value={DHAKA_METRO_OPTION_ID}>
+                                {DHAKA_METRO_LABEL} (ঢাকা সিটি)
+                              </option>
+                            )}
+                            {upazilas.map((upa) => (
+                              <option key={upa.id} value={upa.id}>
+                                {upa.name} ({upa.bn_name})
+                              </option>
+                            ))}
+                          </select>
+                          {errors.upazila && (
+                            <p className="text-[11px] text-[#ef4444] mt-1">
+                              {errors.upazila}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="flex items-center justify-between text-[#cccccc] font-medium mb-1.5">
+                            <span>Union / Ward (Optional)</span>
+                            {loadingUnions && (
+                              <Loader2 className="w-3.5 h-3.5 text-[#c9a227] animate-spin" />
+                            )}
+                          </label>
+                          <select
+                            name="union"
+                            value={selectedUnionId}
+                            onChange={handleUnionChange}
+                            disabled={
+                              !selectedUpazilaId ||
+                              selectedUpazilaId === DHAKA_METRO_OPTION_ID ||
+                              loadingUnions ||
+                              unions.length === 0
+                            }
+                            className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] focus:outline-none focus:border-[#c9a227] disabled:opacity-60"
+                          >
+                            <option value="">
+                              {loadingUnions
+                                ? "Loading unions..."
+                                : selectedUpazilaId === DHAKA_METRO_OPTION_ID
+                                  ? "Specify area/thana below"
+                                  : !selectedUpazilaId
+                                    ? "Select Upazila first"
+                                    : unions.length === 0
+                                      ? "No unions available (Optional)"
+                                      : "Select Union (Optional)"}
+                            </option>
+                            {unions.map((uni) => (
+                              <option key={uni.id} value={uni.id}>
+                                {uni.name} ({uni.bn_name})
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   {/* Street Address */}
                   <div>
                     <label className="block text-[#cccccc] font-medium mb-1.5">
@@ -375,42 +864,7 @@ export default function CheckoutPage() {
                     )}
                   </div>
 
-                  {/* City / District & Postal Code */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-[#cccccc] font-medium mb-1.5">
-                        City / District <span className="text-[#ef4444]">*</span>
-                      </label>
-                      <select
-                        name="city"
-                        value={formData.city}
-                        onChange={handleInputChange}
-                        className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] focus:outline-none focus:border-[#c9a227]"
-                      >
-                        {BD_DISTRICTS.map((district) => (
-                          <option key={district} value={district}>
-                            {district}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[#cccccc] font-medium mb-1.5">
-                        Postal Code (Optional)
-                      </label>
-                      <input
-                        type="text"
-                        name="postalCode"
-                        value={formData.postalCode}
-                        onChange={handleInputChange}
-                        placeholder="e.g. 1213"
-                        className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227]"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Delivery Note */}
+                  {/* Delivery Note (Full Width) */}
                   <div>
                     <label className="block text-[#cccccc] font-medium mb-1.5">
                       Special Delivery Instructions (Optional)
@@ -421,7 +875,7 @@ export default function CheckoutPage() {
                       value={formData.deliveryNote}
                       onChange={handleInputChange}
                       placeholder="e.g. Please call before delivery, leave with security"
-                      className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-2.5 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227]"
+                      className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227]"
                     />
                   </div>
                 </div>

@@ -124,7 +124,7 @@ export default function AboutPage() {
                 3. Customer Privilege
               </h3>
               <p className="text-xs text-[#888888] leading-relaxed">
-                Complimentary nationwide shipping over ৳3,000, cash on delivery, and
+                Complimentary nationwide shipping on orders of ৳2,000+, cash on delivery, and
                 personalized concierge support for every client.
               </p>
             </div>

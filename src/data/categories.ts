@@ -47,7 +47,7 @@ export const CATEGORIES: Category[] = [
     featured: true,
     tagline: "Premium Interlock Fabric",
     badge: "BAGGY STREETWEAR",
-    startingPrice: 720,
+    startingPrice: 650,
   },
   {
     id: "cat-new",

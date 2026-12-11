@@ -32,7 +32,7 @@ export function Footer() {
                 Nationwide Delivery
               </h4>
               <p className="text-xs text-[#888888] mt-0.5">
-                Free shipping on orders over ৳3,000
+                Free shipping on orders of ৳2,000+
               </p>
             </div>
           </div>
