@@ -19,9 +19,9 @@ function escapeHtml(text: string): string {
 }
 
 function createTransporter() {
-  const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.replace(/\s+/g, "");
-  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  const user = process.env.SMTP_USER?.trim().replace(/^["']|["']$/g, "");
+  const pass = process.env.SMTP_PASS?.replace(/[\s"']/g, "");
+  const host = process.env.SMTP_HOST?.trim().replace(/^["']|["']$/g, "") || "smtp.gmail.com";
   const port = Number(process.env.SMTP_PORT || 465);
 
   if (!user || !pass) {
@@ -32,6 +32,8 @@ function createTransporter() {
     host,
     port,
     secure: port === 465,
+    connectionTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
       user,
       pass,

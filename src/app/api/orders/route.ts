@@ -8,6 +8,8 @@ import { saveServerOrder, getServerOrder } from "@/lib/orders-store";
 import { sendOrderEmails } from "@/lib/notifications/mailer";
 import { sendWhatsAppOrderAlert } from "@/lib/notifications/whatsapp";
 
+export const runtime = "nodejs";
+
 interface CreateOrderPayload {
   customer?: Partial<CustomerInfo>;
   items?: Partial<CartItem>[];
