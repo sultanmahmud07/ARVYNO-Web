@@ -423,6 +423,13 @@ export default function CheckoutPage() {
       newErrors.phone = "Enter a valid Bangladesh phone number (e.g. 017XXXXXXXX)";
     }
 
+    const cleanEmail = formData.email.trim();
+    if (!cleanEmail) {
+      newErrors.email = "Please enter your email address";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      newErrors.email = "Enter a valid email address (e.g. name@gmail.com)";
+    }
+
     if (!formData.division.trim()) {
       newErrors.division = "Please select your division";
     }
@@ -638,16 +645,23 @@ export default function CheckoutPage() {
 
                     <div>
                       <label className="block text-[#cccccc] font-medium mb-1.5">
-                        Email Address (Optional)
+                        Email Address <span className="text-[#ef4444]">*</span>
                       </label>
                       <input
                         type="email"
                         name="email"
+                        required
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="yourname@gmail.com"
-                        className="w-full bg-[#141414] border border-[#2b2b2b] rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227]"
+                        className={`w-full bg-[#141414] border rounded-lg px-3.5 py-3 text-xs text-[#f8f8f6] placeholder-[#666666] focus:outline-none focus:border-[#c9a227] ${errors.email ? "border-[#ef4444]" : "border-[#2b2b2b]"
+                          }`}
                       />
+                      {errors.email && (
+                        <p className="text-[11px] text-[#ef4444] mt-1">
+                          {errors.email}
+                        </p>
+                      )}
                     </div>
                   </div>
 

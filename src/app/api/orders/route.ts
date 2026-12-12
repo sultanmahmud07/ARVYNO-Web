@@ -16,6 +16,7 @@ interface CreateOrderPayload {
 }
 
 const BD_PHONE_REGEX = /^(\+?880|0)1[3-9]\d{8}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,6 +40,7 @@ export async function POST(request: NextRequest) {
 
     const fullName = rawCustomer.fullName?.trim() || "";
     const phone = rawCustomer.phone?.trim() || "";
+    const email = rawCustomer.email?.trim() || "";
     const address = rawCustomer.address?.trim() || "";
     const city = rawCustomer.city?.trim() || "";
 
@@ -55,6 +57,16 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message: "Please provide a valid Bangladesh mobile phone number.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (!email || !EMAIL_REGEX.test(email)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please provide a valid email address.",
         },
         { status: 400 }
       );

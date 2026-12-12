@@ -185,7 +185,7 @@ export async function sendOrderEmails(order: Order): Promise<EmailDispatchResult
     await transporter.sendMail({
       from: fromAddress,
       to: adminEmail,
-      replyTo: order.customer.email || undefined,
+      ...(order.customer.email ? { replyTo: order.customer.email } : {}),
       subject: `[NEW ORDER #${order.id}] ${order.customer.fullName} — ৳${order.total} (COD)`,
       text: plainText,
       html: buildOrderHtml(order, true),
